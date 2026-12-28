@@ -1,1 +1,179 @@
+<!DOCTYPE HTML>
 
+<html>
+
+    <head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	
+	     <title>FK Random User Generator</title>
+	        <style>
+			  body {
+			          font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+					  background: linear-gradient(135deg,#e2e8f0 0%, #cbd5e1 100%);
+					  color:#1e293b;
+					  display:flex;
+					  justify-content:center;
+					  align-items:center;
+					  min-height:100vh;
+					  margin:0;
+					  padding:20px;
+			  }
+			
+		     .card {
+			 
+			           background-color:#ffffff;
+					   padding:35px;
+					   border-radius:16px;
+					   max-width:400px;
+					   box-sizing:border-box;
+					   width:100%;
+					   box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+					   border-top: 6px solid #0284c7;
+					   text-align:center;
+
+			 }
+			
+			.avatar {
+			
+			          width:90px;
+					  height:90px;
+					  border-radius:50%;
+					  background-color:#0284c7;
+					  color:#ffffff;
+					  font-size:32px;
+					  font-weight:bold;
+					  display:flex;
+					  justify-content:center;
+					  align-items:center;
+					  margin:0 auto 15px auto;
+					  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+			}
+			
+			
+			h1 {
+			
+			     color:#0f172a;
+				 font-size:22px;
+				 margin: 0 0 5px 0;
+			}
+			
+	   .role {
+	   
+	          color:#0284c7;
+			  font-size:14px;
+			  font-weight:600;
+			  margin-bottom:20px;
+	   }
+		
+
+     .info-box{
+	 
+	            background-color:#f8fafc;
+				padding:16px 20px;
+				border-left: 4px solid #0284c7;
+				border-radius:8px;
+				text-align:left;
+				margin-bottom:24px;
+				font-size:14px;
+				line-height:1.8;
+				color:#334155;
+	 }	
+
+
+      button {
+	  
+	           background-color:#0284c7;
+			   color:#ffffff;
+			   border:none;
+			   padding:12px 24px;
+			   font-size:15px;
+			   font-weight:600;
+			   border-radius:8px;
+			   cursor:pointer;
+			   width:100%;
+			   transition: background-color 0.2s ease, transform 0.1s ease;
+			   box-shadow: 0 4px 10px rgba(2, 132, 199, 0.25)
+	  
+	       }	 
+		
+      button:hover 	{
+	  
+	                 background-color:#0369a1;
+					 transform:translateY(-2px);
+	  }	
+			
+			
+			button:active{
+			transform: translateY(0);
+			}
+			
+			
+			</style>
+	
+	</head>
+
+
+      <body>
+	  
+	         <div class="card">
+			 <div class="avatar" id="userAvatar">AM</div>
+			 <h1 id="userName">Aminu Musa</h1>
+			 <div class="role" id="userRole">Software Developer</div>
+			 
+			 
+			 <div class="info-box">
+			 <div><strong>Email</strong> <span id="userEmail">aminu.musa@example.com</span></div>
+			 <div><strong>Phone</strong> <span id="userPhone">+234 8031234567</span></div>
+			 <div><strong>Location</strong> <span id="userLocation">Kano, Nigeria</span></div>
+			 <div><strong>Age</strong> <span id="userAge">25</span></div>
+			 
+			 </div>
+			 
+			 <button onclick="generateUser()">Generate Random User</button>
+			 
+			
+			 </div>
+	  
+	  
+	  <script>
+	  
+	           var firstNames = ["Aminu", "Zainab", "Ibrahim", "Fatima", "Aisha", "Mustapha", "Ahmad", "Muhammad", "Khadija"];
+			   var lastNames = ["Aliyu", "Hameed", "Sulaiman", "Musa", "Ashiru", "Usman", "Abdullahi", "Mukhtar", "Ammar"];
+			   var roles = ["Web Developer", "Graphic Designer", "Data Analyst", "Teacher", "Civil Engineer", "Accountant", "Pharmacist", "Journalist"];
+			   var cities = ["Kano, Nigeria", "Abuja, Nigeria", "Kaduna, Nigeria", "Sokoto, Nigeria", "Bauchi, Nigeria", "Jalingo, Nigeria"];
+			   
+			   function generateUser(){
+			   
+			   var first = firstNames[Math.floor(Math.random()*firstNames.length)];
+			   var last = lastNames[Math.floor(Math.random()*lastNames.length)];
+			   var role = roles[Math.floor(Math.random()*roles.length)];
+			   var city = cities[Math.floor(Math.random()*cities.length)];
+			   var age = Math.floor(Math.random()*25) + 20; //Random age between 20 and 44
+			   var phoneEnding = Math.floor(1000000 + Math.random()* 9000000);
+			   
+			   
+			   var fullName = first + " " + last;
+			   var initials = first [0] + last [0];
+			   var email = first.toLowerCase() + "." + last.toLowerCase()+ "@example.com";
+			   var phone = "+234 80" + phoneEnding;
+			   
+			   
+			   document.getElementById("userAvatar").innerHTML = initials;
+			   document.getElementById("userName").innerHTML = fullName;
+			   document.getElementById("userRole").innerHTML =  role;
+			   document.getElementById("userEmail").innerHTML =  email;
+			   document.getElementById("userPhone").innerHTML =  phone;
+			   document.getElementById("userLocation").innerHTML =  city;
+			   document.getElementById("userAge").innerHTML =  age;
+			   
+			   }
+	  
+	  // Generate a fresh user immediately when the page opens
+	   generateUser();
+	  
+	  </script>
+	  
+	  
+	  </body>
+</html>
